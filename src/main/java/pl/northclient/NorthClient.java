@@ -1,7 +1,6 @@
-
 package pl.northclient;
 
-import com.mojang.blaze3d.platform.InputConstants;
+import org.lwjgl.glfw.GLFW;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
@@ -20,10 +19,8 @@ public class NorthClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
 
-        // Initialize custom HUD
         NorthHud.initialize();
 
-        // Register menu key
         KeyMapping.Category category = KeyMapping.Category.register(
                 Identifier.fromNamespaceAndPath(MOD_ID, "main")
         );
@@ -31,23 +28,17 @@ public class NorthClient implements ClientModInitializer {
         openMenuKey = KeyBindingHelper.registerKeyBinding(
                 new KeyMapping(
                         "key.northclient.open_menu",
-                        InputConstants.Type.KEYSYM,
-                        InputConstants.KEY_RIGHT_SHIFT,
+                        GLFW.GLFW_KEY_RIGHT_SHIFT,
                         category
                 )
         );
 
-        // Open GUI with Right Shift
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenuKey.consumeClick()) {
                 Minecraft.getInstance().setScreen(new NorthScreen());
             }
         });
 
-        System.out.println("================================");
-        System.out.println("       NORTH CLIENT");
-        System.out.println("       Version " + VERSION);
-        System.out.println("       Initialized successfully!");
-        System.out.println("================================");
+        System.out.println("NORTH CLIENT " + VERSION + " initialized!");
     }
 }
