@@ -3,6 +3,7 @@ package pl.northclient;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 public class NorthScreen extends Screen {
@@ -42,7 +43,6 @@ public class NorthScreen extends Screen {
         g.fill(left, top, left + pw, top + ph, 0xF0141924);
         g.fill(left, top, left + pw, top + 2, NorthHud.accentColor);
 
-        // Sidebar
         g.fill(left, top, left + 135, top + ph, 0xFF10151F);
 
         g.drawString(font, "NORTH", left + 20, top + 22, NorthHud.accentColor);
@@ -75,7 +75,6 @@ public class NorthScreen extends Screen {
 
         if (selectedCategory == 1) {
 
-            // HUD enabled card
             g.fill(cx, top + 60, left + pw - 20, top + 115, 0xFF1B2432);
 
             g.drawString(font, "HUD DISPLAY", cx + 14, top + 70, NorthHud.accentColor);
@@ -86,7 +85,6 @@ public class NorthScreen extends Screen {
                     NorthHud.enabled ? "ON" : "OFF",
                     NorthHud.enabled ? 0xFF246B50 : 0xFF713D45);
 
-            // Color card
             g.fill(cx, top + 125, left + pw - 20, top + 245, 0xFF1B2432);
 
             g.drawString(font, "ACCENT COLOR", cx + 14, top + 137, 0xFFFFFFFF);
@@ -129,7 +127,14 @@ public class NorthScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+
+        double mouseX = event.x();
+        double mouseY = event.y();
+
+        if (event.button() != 0) {
+            return super.mouseClicked(event, doubleClick);
+        }
 
         int left = (width - 500) / 2;
         int top = (height - 310) / 2;
@@ -148,14 +153,12 @@ public class NorthScreen extends Screen {
 
             int cx = left + 155;
 
-            // HUD toggle
             if (mouseX >= cx + 300 && mouseX <= cx + 365
                     && mouseY >= top + 76 && mouseY <= top + 100) {
                 NorthHud.toggle();
                 return true;
             }
 
-            // Color selection
             for (int i = 0; i < COLORS.length; i++) {
                 int bx = cx + 14 + i * 58;
                 int by = top + 180;
@@ -168,11 +171,11 @@ public class NorthScreen extends Screen {
             }
         }
 
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(event, doubleClick);
     }
 
     @Override
     public boolean isPauseScreen() {
         return false;
     }
-}
+               }
