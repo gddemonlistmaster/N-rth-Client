@@ -23,7 +23,6 @@ public class NorthScreen extends Screen {
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
 
-        // Dark background
         graphics.fill(0, 0, width, height, 0xCC080B12);
 
         int panelWidth = 500;
@@ -32,50 +31,16 @@ public class NorthScreen extends Screen {
         int left = (width - panelWidth) / 2;
         int top = (height - panelHeight) / 2;
 
-        // Main panel
-        graphics.fill(
-                left, top,
-                left + panelWidth, top + panelHeight,
-                0xF0141924
-        );
-
-        // Top accent
-        graphics.fill(
-                left, top,
-                left + panelWidth, top + 2,
-                0xFF55AAFF
-        );
+        graphics.fill(left, top, left + panelWidth, top + panelHeight, 0xF0141924);
+        graphics.fill(left, top, left + panelWidth, top + 2, 0xFF55AAFF);
 
         // Sidebar
-        graphics.fill(
-                left, top,
-                left + 135, top + panelHeight,
-                0xFF10151F
-        );
+        graphics.fill(left, top, left + 135, top + panelHeight, 0xFF10151F);
 
-        // Logo
-        graphics.drawString(
-                font,
-                "NORTH",
-                left + 20,
-                top + 22,
-                0xFF55AAFF
-        );
+        graphics.drawString(font, "NORTH", left + 20, top + 22, 0xFF55AAFF);
+        graphics.drawString(font, "CLIENT", left + 64, top + 22, 0xFFFFFFFF);
 
-        graphics.drawString(
-                font,
-                "CLIENT",
-                left + 64,
-                top + 22,
-                0xFFFFFFFF
-        );
-
-        // Sidebar divider
-        graphics.fill(
-                left + 12, top + 42,
-                left + 123, top + 43,
-                0x334A90C8
-        );
+        graphics.fill(left + 12, top + 42, left + 123, top + 43, 0x334A90C8);
 
         // Categories
         for (int i = 0; i < CATEGORIES.length; i++) {
@@ -89,23 +54,10 @@ public class NorthScreen extends Screen {
                     && mouseY <= categoryY + 22;
 
             if (selected) {
-                graphics.fill(
-                        left + 10, categoryY - 5,
-                        left + 125, categoryY + 22,
-                        0xFF20364D
-                );
-
-                graphics.fill(
-                        left + 10, categoryY - 5,
-                        left + 12, categoryY + 22,
-                        0xFF55AAFF
-                );
+                graphics.fill(left + 10, categoryY - 5, left + 125, categoryY + 22, 0xFF20364D);
+                graphics.fill(left + 10, categoryY - 5, left + 12, categoryY + 22, 0xFF55AAFF);
             } else if (hovered) {
-                graphics.fill(
-                        left + 10, categoryY - 5,
-                        left + 125, categoryY + 22,
-                        0x332D8BCB
-                );
+                graphics.fill(left + 10, categoryY - 5, left + 125, categoryY + 22, 0x332D8BCB);
             }
 
             graphics.drawString(
@@ -134,62 +86,117 @@ public class NorthScreen extends Screen {
                 0x334A90C8
         );
 
-        // Welcome card
-        graphics.fill(
-                contentLeft, top + 60,
-                left + panelWidth - 20, top + 130,
-                0xFF1B2432
-        );
+        if (selectedCategory == 1) {
 
-        graphics.fill(
-                contentLeft, top + 60,
-                contentLeft + 2, top + 130,
-                0xFF55AAFF
-        );
+            // HUD settings card
+            graphics.fill(
+                    contentLeft, top + 60,
+                    left + panelWidth - 20, top + 145,
+                    0xFF1B2432
+            );
+
+            graphics.drawString(
+                    font,
+                    "HUD DISPLAY",
+                    contentLeft + 14,
+                    top + 75,
+                    0xFF55AAFF
+            );
+
+            graphics.drawString(
+                    font,
+                    "Show the North information panel",
+                    contentLeft + 14,
+                    top + 94,
+                    0xFFB8C5D6
+            );
+
+            // Toggle button
+            int buttonX = contentLeft + 14;
+            int buttonY = top + 112;
+
+            int buttonColor = NorthHud.enabled
+                    ? 0xFF246B50
+                    : 0xFF713D45;
+
+            graphics.fill(
+                    buttonX, buttonY,
+                    buttonX + 90, buttonY + 22,
+                    buttonColor
+            );
+
+            graphics.drawCenteredString(
+                    font,
+                    NorthHud.enabled ? "ON" : "OFF",
+                    buttonX + 45,
+                    buttonY + 7,
+                    0xFFFFFFFF
+            );
+
+            graphics.drawString(
+                    font,
+                    "Status: " + (NorthHud.enabled ? "Enabled" : "Disabled"),
+                    contentLeft + 115,
+                    top + 119,
+                    0xFFE0E8F0
+            );
+
+        } else {
+
+            graphics.fill(
+                    contentLeft, top + 60,
+                    left + panelWidth - 20, top + 130,
+                    0xFF1B2432
+            );
+
+            graphics.fill(
+                    contentLeft, top + 60,
+                    contentLeft + 2, top + 130,
+                    0xFF55AAFF
+            );
+
+            graphics.drawString(
+                    font,
+                    "Welcome to North Client",
+                    contentLeft + 14,
+                    top + 75,
+                    0xFFFFFFFF
+            );
+
+            graphics.drawString(
+                    font,
+                    "Customize your experience.",
+                    contentLeft + 14,
+                    top + 95,
+                    0xFF9BAAC0
+            );
+
+            graphics.fill(
+                    contentLeft, top + 145,
+                    left + panelWidth - 20, top + 205,
+                    0xFF1B2432
+            );
+
+            graphics.drawString(
+                    font,
+                    "CLIENT INFORMATION",
+                    contentLeft + 14,
+                    top + 158,
+                    0xFF55AAFF
+            );
+
+            graphics.drawString(
+                    font,
+                    "North Client | Version 1.0.0",
+                    contentLeft + 14,
+                    top + 178,
+                    0xFFB8C5D6
+            );
+        }
 
         graphics.drawString(
                 font,
-                "Welcome to North Client",
-                contentLeft + 14,
-                top + 75,
-                0xFFFFFFFF
-        );
-
-        graphics.drawString(
-                font,
-                "Customize your experience.",
-                contentLeft + 14,
-                top + 95,
-                0xFF9BAAC0
-        );
-
-        // Information card
-        graphics.fill(
-                contentLeft, top + 145,
-                left + panelWidth - 20, top + 205,
-                0xFF1B2432
-        );
-
-        graphics.drawString(
-                font,
-                "CLIENT INFORMATION",
-                contentLeft + 14,
-                top + 158,
-                0xFF55AAFF
-        );
-
-        graphics.drawString(
-                font,
-                "North Client  |  Version 1.0.0",
-                contentLeft + 14,
-                top + 178,
-                0xFFB8C5D6
-        );
-
-        // Footer
-        graphics.drawString(
-                font,
-                "RIGHT SHIFT  -  CLOSE MENU",
+                "RIGHT SHIFT - CLOSE MENU",
                 contentLeft,
                 top + panelHeight - 22,
                 0xFF71849B
@@ -207,6 +214,7 @@ public class NorthScreen extends Screen {
         int left = (width - panelWidth) / 2;
         int top = (height - panelHeight) / 2;
 
+        // Sidebar category selection
         for (int i = 0; i < CATEGORIES.length; i++) {
 
             int categoryY = top + 60 + (i * 34);
@@ -217,6 +225,22 @@ public class NorthScreen extends Screen {
                     && mouseY <= categoryY + 22) {
 
                 selectedCategory = i;
+                return true;
+            }
+        }
+
+        // HUD toggle
+        if (selectedCategory == 1) {
+
+            int buttonX = left + 155 + 14;
+            int buttonY = top + 112;
+
+            if (mouseX >= buttonX
+                    && mouseX <= buttonX + 90
+                    && mouseY >= buttonY
+                    && mouseY <= buttonY + 22) {
+
+                NorthHud.toggle();
                 return true;
             }
         }
