@@ -20,6 +20,10 @@ public class NorthClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
 
+        // Initialize custom HUD
+        NorthHud.initialize();
+
+        // Register menu key
         KeyMapping.Category category = KeyMapping.Category.register(
                 Identifier.fromNamespaceAndPath(MOD_ID, "main")
         );
@@ -33,12 +37,17 @@ public class NorthClient implements ClientModInitializer {
                 )
         );
 
+        // Open GUI with Right Shift
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenuKey.consumeClick()) {
                 Minecraft.getInstance().setScreen(new NorthScreen());
             }
         });
 
-        System.out.println("North Client initialized!");
+        System.out.println("================================");
+        System.out.println("       NORTH CLIENT");
+        System.out.println("       Version " + VERSION);
+        System.out.println("       Initialized successfully!");
+        System.out.println("================================");
     }
 }
