@@ -10,10 +10,19 @@ public class NorthScreen extends Screen {
     private int selectedCategory = 0;
 
     private static final String[] CATEGORIES = {
-            "Home",
-            "HUD",
-            "Visuals",
-            "Settings"
+            "Home", "HUD", "Visuals", "Settings"
+    };
+
+    private static final String[] COLOR_NAMES = {
+            "Blue", "Purple", "Red", "Green", "White"
+    };
+
+    private static final int[] COLORS = {
+            0xFF55AAFF,
+            0xFFB36BFF,
+            0xFFFF6262,
+            0xFF55DD99,
+            0xFFFFFFFF
     };
 
     public NorthScreen() {
@@ -21,227 +30,141 @@ public class NorthScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+    public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
 
-        graphics.fill(0, 0, width, height, 0xCC080B12);
+        g.fill(0, 0, width, height, 0xCC080B12);
 
-        int panelWidth = 500;
-        int panelHeight = 310;
+        int pw = 500;
+        int ph = 310;
+        int left = (width - pw) / 2;
+        int top = (height - ph) / 2;
 
-        int left = (width - panelWidth) / 2;
-        int top = (height - panelHeight) / 2;
-
-        graphics.fill(left, top, left + panelWidth, top + panelHeight, 0xF0141924);
-        graphics.fill(left, top, left + panelWidth, top + 2, 0xFF55AAFF);
+        g.fill(left, top, left + pw, top + ph, 0xF0141924);
+        g.fill(left, top, left + pw, top + 2, NorthHud.accentColor);
 
         // Sidebar
-        graphics.fill(left, top, left + 135, top + panelHeight, 0xFF10151F);
+        g.fill(left, top, left + 135, top + ph, 0xFF10151F);
 
-        graphics.drawString(font, "NORTH", left + 20, top + 22, 0xFF55AAFF);
-        graphics.drawString(font, "CLIENT", left + 64, top + 22, 0xFFFFFFFF);
+        g.drawString(font, "NORTH", left + 20, top + 22, NorthHud.accentColor);
+        g.drawString(font, "CLIENT", left + 64, top + 22, 0xFFFFFFFF);
 
-        graphics.fill(left + 12, top + 42, left + 123, top + 43, 0x334A90C8);
+        g.fill(left + 12, top + 42, left + 123, top + 43, 0x334A90C8);
 
-        // Categories
         for (int i = 0; i < CATEGORIES.length; i++) {
-
-            int categoryY = top + 60 + (i * 34);
+            int cy = top + 60 + i * 34;
 
             boolean selected = selectedCategory == i;
-            boolean hovered = mouseX >= left + 10
-                    && mouseX <= left + 125
-                    && mouseY >= categoryY - 5
-                    && mouseY <= categoryY + 22;
+            boolean hovered = mouseX >= left + 10 && mouseX <= left + 125
+                    && mouseY >= cy - 5 && mouseY <= cy + 22;
 
             if (selected) {
-                graphics.fill(left + 10, categoryY - 5, left + 125, categoryY + 22, 0xFF20364D);
-                graphics.fill(left + 10, categoryY - 5, left + 12, categoryY + 22, 0xFF55AAFF);
+                g.fill(left + 10, cy - 5, left + 125, cy + 22, 0xFF20364D);
+                g.fill(left + 10, cy - 5, left + 12, cy + 22, NorthHud.accentColor);
             } else if (hovered) {
-                graphics.fill(left + 10, categoryY - 5, left + 125, categoryY + 22, 0x332D8BCB);
+                g.fill(left + 10, cy - 5, left + 125, cy + 22, 0x332D8BCB);
             }
 
-            graphics.drawString(
-                    font,
-                    CATEGORIES[i],
-                    left + 22,
-                    categoryY + 4,
-                    selected ? 0xFF55AAFF : 0xFFB8C5D6
-            );
+            g.drawString(font, CATEGORIES[i], left + 22, cy + 4,
+                    selected ? NorthHud.accentColor : 0xFFB8C5D6);
         }
 
-        // Main content
-        int contentLeft = left + 155;
+        int cx = left + 155;
 
-        graphics.drawString(
-                font,
-                CATEGORIES[selectedCategory],
-                contentLeft,
-                top + 25,
-                0xFFFFFFFF
-        );
-
-        graphics.fill(
-                contentLeft, top + 43,
-                left + panelWidth - 20, top + 44,
-                0x334A90C8
-        );
+        g.drawString(font, CATEGORIES[selectedCategory], cx, top + 25, 0xFFFFFFFF);
+        g.fill(cx, top + 43, left + pw - 20, top + 44, 0x334A90C8);
 
         if (selectedCategory == 1) {
 
-            // HUD settings card
-            graphics.fill(
-                    contentLeft, top + 60,
-                    left + panelWidth - 20, top + 145,
-                    0xFF1B2432
-            );
+            // HUD enabled card
+            g.fill(cx, top + 60, left + pw - 20, top + 115, 0xFF1B2432);
 
-            graphics.drawString(
-                    font,
-                    "HUD DISPLAY",
-                    contentLeft + 14,
-                    top + 75,
-                    0xFF55AAFF
-            );
+            g.drawString(font, "HUD DISPLAY", cx + 14, top + 70, NorthHud.accentColor);
+            g.drawString(font, "Status: " + (NorthHud.enabled ? "ON" : "OFF"),
+                    cx + 14, top + 88, 0xFFFFFFFF);
 
-            graphics.drawString(
-                    font,
-                    "Show the North information panel",
-                    contentLeft + 14,
-                    top + 94,
-                    0xFFB8C5D6
-            );
-
-            // Toggle button
-            int buttonX = contentLeft + 14;
-            int buttonY = top + 112;
-
-            int buttonColor = NorthHud.enabled
-                    ? 0xFF246B50
-                    : 0xFF713D45;
-
-            graphics.fill(
-                    buttonX, buttonY,
-                    buttonX + 90, buttonY + 22,
-                    buttonColor
-            );
-
-            graphics.drawCenteredString(
-                    font,
+            drawButton(g, cx + 300, top + 76, 65, 24,
                     NorthHud.enabled ? "ON" : "OFF",
-                    buttonX + 45,
-                    buttonY + 7,
-                    0xFFFFFFFF
-            );
+                    NorthHud.enabled ? 0xFF246B50 : 0xFF713D45);
 
-            graphics.drawString(
-                    font,
-                    "Status: " + (NorthHud.enabled ? "Enabled" : "Disabled"),
-                    contentLeft + 115,
-                    top + 119,
-                    0xFFE0E8F0
-            );
+            // Color card
+            g.fill(cx, top + 125, left + pw - 20, top + 245, 0xFF1B2432);
+
+            g.drawString(font, "ACCENT COLOR", cx + 14, top + 137, 0xFFFFFFFF);
+            g.drawString(font, "Choose your HUD color:",
+                    cx + 14, top + 153, 0xFF9BAAC0);
+
+            for (int i = 0; i < COLORS.length; i++) {
+                int bx = cx + 14 + i * 58;
+                int by = top + 180;
+
+                g.fill(bx, by, bx + 46, by + 30, 0xFF303A49);
+                g.fill(bx + 4, by + 4, bx + 42, by + 26, COLORS[i]);
+
+                if (NorthHud.accentColor == COLORS[i]) {
+                    g.fill(bx, by + 29, bx + 46, by + 31, 0xFFFFFFFF);
+                }
+
+                g.drawCenteredString(font, COLOR_NAMES[i],
+                        bx + 23, by + 36, 0xFFB8C5D6);
+            }
 
         } else {
-
-            graphics.fill(
-                    contentLeft, top + 60,
-                    left + panelWidth - 20, top + 130,
-                    0xFF1B2432
-            );
-
-            graphics.fill(
-                    contentLeft, top + 60,
-                    contentLeft + 2, top + 130,
-                    0xFF55AAFF
-            );
-
-            graphics.drawString(
-                    font,
-                    "Welcome to North Client",
-                    contentLeft + 14,
-                    top + 75,
-                    0xFFFFFFFF
-            );
-
-            graphics.drawString(
-                    font,
-                    "Customize your experience.",
-                    contentLeft + 14,
-                    top + 95,
-                    0xFF9BAAC0
-            );
-
-            graphics.fill(
-                    contentLeft, top + 145,
-                    left + panelWidth - 20, top + 205,
-                    0xFF1B2432
-            );
-
-            graphics.drawString(
-                    font,
-                    "CLIENT INFORMATION",
-                    contentLeft + 14,
-                    top + 158,
-                    0xFF55AAFF
-            );
-
-            graphics.drawString(
-                    font,
-                    "North Client | Version 1.0.0",
-                    contentLeft + 14,
-                    top + 178,
-                    0xFFB8C5D6
-            );
+            g.fill(cx, top + 60, left + pw - 20, top + 130, 0xFF1B2432);
+            g.drawString(font, "Welcome to North Client",
+                    cx + 14, top + 75, 0xFFFFFFFF);
+            g.drawString(font, "Customize your experience.",
+                    cx + 14, top + 95, 0xFF9BAAC0);
         }
 
-        graphics.drawString(
-                font,
-                "RIGHT SHIFT - CLOSE MENU",
-                contentLeft,
-                top + panelHeight - 22,
-                0xFF71849B
-        );
+        g.drawString(font, "RIGHT SHIFT - CLOSE MENU",
+                cx, top + ph - 22, 0xFF71849B);
 
-        super.render(graphics, mouseX, mouseY, delta);
+        super.render(g, mouseX, mouseY, delta);
+    }
+
+    private void drawButton(GuiGraphics g, int x, int y,
+                            int w, int h, String text, int color) {
+        g.fill(x, y, x + w, y + h, color);
+        g.drawCenteredString(font, text, x + w / 2, y + 8, 0xFFFFFFFF);
     }
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
 
-        int panelWidth = 500;
-        int panelHeight = 310;
+        int left = (width - 500) / 2;
+        int top = (height - 310) / 2;
 
-        int left = (width - panelWidth) / 2;
-        int top = (height - panelHeight) / 2;
-
-        // Sidebar category selection
         for (int i = 0; i < CATEGORIES.length; i++) {
+            int cy = top + 60 + i * 34;
 
-            int categoryY = top + 60 + (i * 34);
-
-            if (mouseX >= left + 10
-                    && mouseX <= left + 125
-                    && mouseY >= categoryY - 5
-                    && mouseY <= categoryY + 22) {
-
+            if (mouseX >= left + 10 && mouseX <= left + 125
+                    && mouseY >= cy - 5 && mouseY <= cy + 22) {
                 selectedCategory = i;
                 return true;
             }
         }
 
-        // HUD toggle
         if (selectedCategory == 1) {
 
-            int buttonX = left + 155 + 14;
-            int buttonY = top + 112;
+            int cx = left + 155;
 
-            if (mouseX >= buttonX
-                    && mouseX <= buttonX + 90
-                    && mouseY >= buttonY
-                    && mouseY <= buttonY + 22) {
-
+            // HUD toggle
+            if (mouseX >= cx + 300 && mouseX <= cx + 365
+                    && mouseY >= top + 76 && mouseY <= top + 100) {
                 NorthHud.toggle();
                 return true;
+            }
+
+            // Color selection
+            for (int i = 0; i < COLORS.length; i++) {
+                int bx = cx + 14 + i * 58;
+                int by = top + 180;
+
+                if (mouseX >= bx && mouseX <= bx + 46
+                        && mouseY >= by && mouseY <= by + 66) {
+                    NorthHud.accentColor = COLORS[i];
+                    return true;
+                }
             }
         }
 
