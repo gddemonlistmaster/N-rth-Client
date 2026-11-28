@@ -10,6 +10,10 @@ import java.time.format.DateTimeFormatter;
 
 public class NorthHud {
 
+    public static boolean enabled = true;
+
+    public static int accentColor = 0xFF55AAFF;
+
     private static final DateTimeFormatter CLOCK_FORMAT =
             DateTimeFormatter.ofPattern("HH:mm");
 
@@ -18,6 +22,8 @@ public class NorthHud {
         HudRenderCallback.EVENT.register((graphics, tickCounter) -> {
 
             Minecraft minecraft = Minecraft.getInstance();
+
+            if (!enabled) return;
 
             if (minecraft.player == null || minecraft.options.hideGui) {
                 return;
@@ -35,35 +41,35 @@ public class NorthHud {
         int x = 10;
         int y = 10;
 
-        // Background panel
+        // Background
         graphics.fill(
                 x, y,
-                x + 110, y + 42,
-                0xAA111722
+                x + 120, y + 44,
+                0xCC111722
         );
 
-        // Accent
+        // Accent bar
         graphics.fill(
                 x, y,
-                x + 2, y + 42,
-                0xFF55AAFF
+                x + 3, y + 44,
+                accentColor
         );
 
         // Client name
         graphics.drawString(
                 minecraft.font,
-                "NORTH",
-                x + 10,
+                "NORTH CLIENT",
+                x + 11,
                 y + 7,
-                0xFF55AAFF
+                accentColor
         );
 
         // FPS
         graphics.drawString(
                 minecraft.font,
                 "FPS: " + minecraft.getFps(),
-                x + 10,
-                y + 20,
+                x + 11,
+                y + 23,
                 0xFFFFFFFF
         );
 
@@ -73,9 +79,13 @@ public class NorthHud {
         graphics.drawString(
                 minecraft.font,
                 time,
-                x + 65,
-                y + 20,
+                x + 75,
+                y + 23,
                 0xFFB8C5D6
         );
+    }
+
+    public static void toggle() {
+        enabled = !enabled;
     }
 }
