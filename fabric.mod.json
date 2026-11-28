@@ -1,0 +1,24 @@
+
+{
+  "schemaVersion": 1,
+  "id": "northclient",
+  "version": "${version}",
+  "name": "North Client",
+  "description": "A customizable visual Minecraft client.",
+  "authors": [
+    "North Team"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "pl.northclient.NorthClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
